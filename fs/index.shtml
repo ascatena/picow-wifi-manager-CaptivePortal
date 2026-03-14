@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head> <title>Pico W WiFi Manager</title> 
+    <style>
+        h1 { font-size: 70px;}
+        table {width:600px; margin:auto}
+        img {height:35px;}
+        td {padding:8px;font-size:40px;}
+        p {font-size: 50px;}
+        tr:hover {background-color: coral;}
+        input[type="radio"] {
+            height:40px;
+            width:40px;
+        }
+                
+    </style>
+    </head>
+    <body> <h1>WIMUMO WiFi Manager</h1>
+        <p>Seleccione una red WiFi:</p>
+        <form method="post" action="/wifi_conn.shtml">
+
+        <table>
+            <!--#scanwifi-->
+        </table>  
+        <p align="center">        
+            Contrase&ntilde;a:<input style="height:40px;width:300px;font-size: 35px;" type="password" name="pass" required maxlength="30"> </p>
+        <p align="center"> 
+            <input style="height:70px;width:250px;font-size: 40px;" type="submit" name="button" value="Guardar">&nbsp&nbsp&nbsp&nbsp
+            <input style="height:70px;width:250px;font-size: 40px;" type="button" name="refresh" value="Escanear" onclick="window.location.href='wifi_refresh.cgi'">
+        </p>
+        
+        </form>       
+   </body>
+</html>

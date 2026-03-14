@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">    
+    <title>WIMUMO WiFi Manager</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .contador {
+            font-size: 48px;
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+    <script>
+        // Esta función se ejecuta en el navegador del usuario
+        function iniciarCuentaRegresiva() {
+            var segundos = 5; // Los mismos segundos que pusiste en el watchdog
+            var elemento = document.getElementById("reloj");
+
+            var intervalo = setInterval(function () {
+                segundos--;
+                elemento.textContent = segundos;
+
+                if (segundos <= 0) {
+                    clearInterval(intervalo);
+                    document.getElementById("mensaje").textContent = "¡Reiniciando!";
+                    // Opcional: Intentar recargar para ver si ya volvió
+                    // location.reload(); 
+                }
+            }, 1000); // 1000 ms = 1 segundo
+        }
+    </script>
+</head>
+
+<body onload="iniciarCuentaRegresiva()">
+    <h1 style="font-size: 45px;">Conectandose a la red: <!--#ssid--> </h1>
+    <h2>Guardando credenciales...</h2>
+
+    <p style="font-size: 35px;color:red;">El dispositivo se reiniciar&aacute; en:</p>
+    <div id="reloj" class="contador">5</div>
+    <p id="mensaje">segundos</p>
+</body>
+
+</html>

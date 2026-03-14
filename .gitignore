@@ -1,0 +1,19 @@
+# Build
+build/
+
+# VS Code - mantener configuración del workspace
+!.vscode/*
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos temporales de compilación
+*.o
+*.elf
+*.bin
+*.map
+*.lst
+
+# Credenciales y configuración local
+*.env
